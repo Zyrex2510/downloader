@@ -74,7 +74,7 @@ export const capital = text => text[0].toUpperCase() + text.slice(1);
 
 const unit = (value, name, digits) => new Intl.NumberFormat(language(), {
   style: "unit", unit: name, maximumFractionDigits: digits, minimumFractionDigits: digits,
-}).format(value);
+}).format(value).replace(" ", "\u00a0");  // number and unit stay together in one line
 
 export function size(bytes) {
   if (!bytes) return "";
