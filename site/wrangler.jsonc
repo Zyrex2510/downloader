@@ -1,0 +1,16 @@
+// The home page of Downloader: https://downloader.zyrex.uz
+// Files only, no server code: Cloudflare hands out what is in ./public.
+// python site/build.py makes ./public, then "npx wrangler deploy" in this folder publishes it.
+{
+  "name": "zyrex-downloader",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "downloader.zyrex.uz", "custom_domain": true }
+  ]
+}

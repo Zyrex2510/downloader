@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{site}}{{path}}">
+<link rel="alternate" hreflang="en" href="{{site}}/">
+<link rel="alternate" hreflang="uz" href="{{site}}/uz/">
+<link rel="alternate" hreflang="ru" href="{{site}}/ru/">
+<link rel="alternate" hreflang="x-default" href="{{site}}/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Downloader">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{site}}{{path}}">
+<meta property="og:image" content="{{site}}{{file pictures/preview-{{lang}}.png}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="{{file pictures/icon.svg}}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{file pictures/icon-180.png}}">
+<meta name="theme-color" content="#e4eae7">
+<link rel="stylesheet" href="{{file style.css}}">
+<script src="{{file first.js}}"></script>
+<script src="{{file page.js}}" type="module"></script>
+</head>
+<body>
+
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.75 11.6A7 7 0 1 1 8.4 3.25a5.5 5.5 0 0 0 8.35 8.35z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.25v1.5m0 12.5v1.5M2.25 10h1.5m12.5 0h1.5M4.52 4.52l1.06 1.06m8.84 8.84 1.06 1.06m0-10.96-1.06 1.06m-8.84 8.84-1.06 1.06"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.6v10.8c0 .6.66.97 1.17.65l8.6-5.4a.77.77 0 0 0 0-1.3l-8.6-5.4a.77.77 0 0 0-1.17.65z"/></symbol>
+  <symbol id="hand" viewBox="-1 -1 14 20.7"><path d="M0 0v16.4l3.9-3.7 2.5 5.8 2.5-1.1-2.5-5.6h5.4z"/></symbol>
+  <!-- The acts, in the frame that the app draws around its qualities -->
+  <symbol id="s-video" viewBox="0 0 32 18"><rect x=".75" y=".75" width="30.5" height="16.5" rx="2.5"/><rect class="filled" x="3.5" y="9" width="12.5" height="5.5" rx="1.25"/></symbol>
+  <symbol id="s-music" viewBox="0 0 32 18"><path d="M2 7.5v3M6 4.5v9M10 1.5v15M14 6v6M18 3v12M22 5v8M26 7v4M30 8v2"/></symbol>
+  <symbol id="s-part" viewBox="0 0 32 18"><rect x=".75" y=".75" width="30.5" height="16.5" rx="2.5"/><rect class="filled" x="11" y="3.5" width="9" height="11" rx="1.25"/></symbol>
+  <symbol id="s-playlist" viewBox="0 0 32 18"><path d="M8.5.75h15M4.75 4h22.5"/><rect x=".75" y="7.25" width="30.5" height="10" rx="2.5"/></symbol>
+  <symbol id="s-again" viewBox="0 0 32 18"><circle cx="14.5" cy="7.5" r="5.75"/><path d="m18.7 11.7 4.55 4.55"/></symbol>
+  <symbol id="s-look" viewBox="0 0 32 18"><rect x=".75" y=".75" width="30.5" height="16.5" rx="2.5"/><path class="filled" d="M16 3.5h11.25a1.25 1.25 0 0 1 1.25 1.25v8.5a1.25 1.25 0 0 1-1.25 1.25H16z"/></symbol>
+</svg>
+
+<header class="top">
+  <p class="brand"><img src="{{file pictures/icon.svg}}" alt="" width="32" height="32">Downloader</p>
+  <nav class="languages" aria-label="{{language}}">
+    <a href="/uz/" lang="uz" hreflang="uz" aria-label="Oʻzbekcha"{{here uz}}>Oʻz<span>bekcha</span></a>
+    <a href="/ru/" lang="ru" hreflang="ru" aria-label="Русский"{{here ru}}>Рус<span>ский</span></a>
+    <a href="/" lang="en" hreflang="en" aria-label="English"{{here en}}>Eng<span>lish</span></a>
+  </nav>
+  <button id="look" class="look">
+    <span class="in-light"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span>{{dark}}</span></span>
+    <span class="in-dark"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>{{light}}</span></span>
+  </button>
+</header>
+
+<main>
+  <section class="hello">
+    <h1><span>{{headline 1}}</span> <span>{{headline 2}}</span></h1>
+    <div>
+      <p class="what">{{what}}</p>
+      <div class="get">
+        <a id="get" class="go" href="{{exe}}">{{get}}</a>
+        <span>{{weight}}</span>
+        <p class="either"><span id="fits">{{fits}}</span><span id="coming" class="later">{{coming}}</span></p>
+      </div>
+      <div class="send">
+        <button id="send" class="go either"><span>{{send}}</span><span class="later">{{copied}}</span></button>
+        <p>{{only windows}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" aria-labelledby="see">
+    <div class="acts">
+      <a class="skip" href="#windows">{{skip}}</a>
+      <h2 id="see">{{see}}</h2>
+      <ul>
+        <li><button class="act" data-act="video"><svg class="sign" aria-hidden="true"><use href="#s-video"/></svg><span>{{act video}}</span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></li>
+        <li><button class="act" data-act="music"><svg class="sign" aria-hidden="true"><use href="#s-music"/></svg><span>{{act music}}</span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></li>
+        <li><button class="act" data-act="part"><svg class="sign" aria-hidden="true"><use href="#s-part"/></svg><span>{{act part}}</span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></li>
+        <li><button class="act" data-act="playlist"><svg class="sign" aria-hidden="true"><use href="#s-playlist"/></svg><span>{{act playlist}}</span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></li>
+        <li><button class="act" data-act="again"><svg class="sign" aria-hidden="true"><use href="#s-again"/></svg><span>{{act again}}</span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></li>
+        <li><button class="act" data-act="theme"><svg class="sign" aria-hidden="true"><use href="#s-look"/></svg><span class="in-light">{{act dark}}</span><span class="in-dark">{{act light}}</span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></li>
+      </ul>
+      <p>{{real}}</p>
+      <p id="playing" hidden>{{playing}}</p>
+    </div>
+
+    <div class="window">
+      <div class="bar" aria-hidden="true">
+        <img src="{{file pictures/icon-16.svg}}" alt="" width="16" height="16">Downloader
+        <svg viewBox="0 0 138 32" width="138" height="32"><path d="M18 16.5h10M64.5 11.5h7a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM110 11l10 10m0-10-10 10"/></svg>
+      </div>
+      <div id="app" class="app" data-title="{{frame}}"></div>
+    </div>
+
+    <p class="picture">
+      <img class="in-light" src="{{file pictures/phone-{{lang}}-light.webp}}" alt="{{picture}}" width="346" height="713" loading="lazy">
+      <img class="in-dark" src="{{file pictures/phone-{{lang}}-dark.webp}}" alt="{{picture}}" width="346" height="713" loading="lazy">
+    </p>
+  </section>
+
+  <section class="asks" aria-labelledby="windows">
+    <div>
+      <h2 id="windows" tabindex="-1">{{asks}}</h2>
+      <p>{{asks why}}</p>
+    </div>
+    <!-- What Windows shows, in its own words, sizes and colours. A picture: nothing in it can be pressed. -->
+    <figure>
+      <div class="blue" role="img" aria-label="{{asks 1}}">
+        <p class="says">{{blue title}}</p>
+        <p>{{blue text}}</p>
+        <p class="more"><span class="here">{{blue more}}<svg aria-hidden="true"><use href="#hand"/></svg></span></p>
+        <p class="answers"><span>{{blue stop}}</span></p>
+      </div>
+      <div class="blue" role="img" aria-label="{{asks 2}}">
+        <p class="says">{{blue title}}</p>
+        <p>{{blue text}}</p>
+        <p class="file"><span>{{blue app}}</span> <span>Downloader.exe</span> <span>{{blue publisher}}</span> <span>{{blue unknown}}</span></p>
+        <p class="answers"><span class="here">{{blue run}}<svg aria-hidden="true"><use href="#hand"/></svg></span><span>{{blue stop}}</span></p>
+      </div>
+      <figcaption>{{asks picture}}</figcaption>
+    </figure>
+  </section>
+
+  <section class="know" aria-labelledby="know">
+    <h2 id="know">{{know}}</h2>
+    <div><h3>{{safe?}}</h3><p>{{safe}}</p></div>
+    <div><h3>{{data?}}</h3><p>{{data}}</p></div>
+    <div><h3>{{private?}}</h3><p>{{private}}</p></div>
+    <div><h3>{{page?}}</h3><p>{{page}}</p></div>
+    <div><h3>{{phone?}}</h3><p>{{phone}}</p></div>
+    <div><h3>{{may?}}</h3><p>{{may}}</p></div>
+  </section>
+</main>
+
+<footer>
+  <p><a class="maker" href="https://zyrex.uz">
+    <!-- Zyrex's X, with what the app does in its four quarters: play, save, sound -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2.751 2.749A0.882 0.882 0 0 1 3.999 2.749L12 10.75L20.001 2.749A0.882 0.882 0 0 1 21.249 2.749L21.251 2.751A0.882 0.882 0 0 1 21.251 3.999L13.25 12L21.251 20.001A0.882 0.882 0 0 1 21.251 21.249L21.249 21.251A0.882 0.882 0 0 1 20.001 21.251L12 13.25L3.999 21.251A0.882 0.882 0 0 1 2.751 21.251L2.749 21.249A0.882 0.882 0 0 1 2.749 20.001L10.75 12L2.749 3.999A0.882 0.882 0 0 1 2.749 2.751Z"/>
+      <path class="green" d="M1 7.39A0.99 0.99 0 0 1 2.69 6.69L7.646 11.646A0.5 0.5 0 0 1 7.646 12.354L2.69 17.31A0.99 0.99 0 0 1 1 16.61Z"/><path class="gold" d="M6.69 2.69A0.99 0.99 0 0 1 7.39 1L16.61 1A0.99 0.99 0 0 1 17.31 2.69L12.354 7.646A0.5 0.5 0 0 1 11.646 7.646Z"/><path class="green" d="M17 10.999A0.999 0.999 0 0 1 17.999 10L18.001 10A0.999 0.999 0 0 1 19 10.999L19 13.001A0.999 0.999 0 0 1 18.001 14L17.999 14A0.999 0.999 0 0 1 17 13.001ZM21 6.999A0.999 0.999 0 0 1 21.999 6L22.001 6A0.999 0.999 0 0 1 23 6.999L23 17.001A0.999 0.999 0 0 1 22.001 18L21.999 18A0.999 0.999 0 0 1 21 17.001Z"/><path class="gold" d="M7 21.499A1.499 1.499 0 0 1 8.499 20L15.501 20A1.499 1.499 0 0 1 17 21.499L17 21.501A1.499 1.499 0 0 1 15.501 23L8.499 23A1.499 1.499 0 0 1 7 21.501Z"/>
+    </svg>{{maker}}</a></p>
+  <div>
+    <p><a href="{{source}}">{{code}}</a></p>
+    <p>{{apart}}</p>
+  </div>
+</footer>
+
+<p id="news" class="unseen" role="status"></p>
+
+</body>
+</html>

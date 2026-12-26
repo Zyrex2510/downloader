@@ -64,6 +64,7 @@ Birinchi marta ochganda Windows "Windows protected your PC" degan oynani koʻrsa
 - `program/ui/` is the interface, in plain HTML, CSS and JavaScript.
 - `window/` is the window around it, in C#, with the compiler that is part of Windows.
 - `build/` turns all of it into one exe.
+- `site/` is the home page, [downloader.zyrex.uz](https://downloader.zyrex.uz). It runs the same `program/ui/` with sample videos: `python site\build.py` makes it.
 
 ## Building
 

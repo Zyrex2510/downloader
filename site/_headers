@@ -1,0 +1,16 @@
+# What Cloudflare sends along with every file. Nothing from other sites may run or load here, apart from Cloudflare's own
+# visitor counter, and no other site may show these pages in a frame.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# The names of these files change with their content.
+/files/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The app inside the page. On its own it would only puzzle people who come from a search.
+/app/*
+  X-Robots-Tag: noindex

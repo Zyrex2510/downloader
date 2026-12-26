@@ -22,4 +22,4 @@ Because FFmpeg and mutagen are under the GNU GPL, `Downloader.exe` as a whole is
 | [urllib3](https://github.com/urllib3/urllib3) | 2.8.1 | MIT | [PyPI](https://pypi.org/project/urllib3/2.8.1/) |
 | [websockets](https://github.com/python-websockets/websockets) | 17.4 | BSD 3-Clause | [PyPI](https://pypi.org/project/websockets/17.4/) |
 
-The video covers in the screenshots come from the [Blender Foundation](https://studio.blender.org/films/)'s open films, licensed under Creative Commons Attribution.
+The video covers in the screenshots and in the demo on the home page come from the [Blender Foundation](https://studio.blender.org/films/)'s open films, licensed under Creative Commons Attribution.

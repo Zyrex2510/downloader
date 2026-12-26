@@ -4,6 +4,8 @@ __pycache__/
 /data/
 /pictures/
 /smoke/
+/site/public/
+/site/.wrangler/
 /Downloader.exe
 
 # Windows' own notes about a folder
