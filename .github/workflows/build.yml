@@ -1,0 +1,92 @@
+# Builds Downloader.exe, runs the tests, and tries the finished exe on fresh Windows machines.
+# A tag such as v2.1 also makes a draft of a release with that exe. It is public after "Publish release" on GitHub.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14.6"
+      - name: Compare the tag with the version of the program
+        if: github.ref_type == 'tag'
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          if (-not (Select-String -Path program\app.py -SimpleMatch "VERSION = `"$version`"")) { throw "The version in program\app.py is not $version." }
+      - name: Build the exe
+        run: python build\build.py --out Downloader.exe
+      - name: Run the tests with the ffmpeg and Node.js that are in the exe
+        run: |
+          python -m pip install --quiet --no-deps --requirement build\requirements.txt
+          $archive = (Get-ChildItem "$env:TEMP\downloader-build\tools-*.tar.xz")[0].FullName
+          python -c "import sys, tarfile; tarfile.open(sys.argv[1]).extractall(sys.argv[2], filter='data')" $archive "$env:RUNNER_TEMP\tools"
+          $env:PATH = "$((Get-ChildItem "$env:RUNNER_TEMP\tools" -Recurse -Filter ffmpeg.exe)[0].DirectoryName);$env:PATH"
+          python -m unittest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: Downloader
+          path: Downloader.exe
+          if-no-files-found: error
+
+  try:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        windows: [windows-2022, windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.windows }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14.6"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: Downloader
+      - name: Use the exe like somebody who has just downloaded it
+        run: python -X utf8 tests\smoke.py Downloader.exe pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: pictures-${{ matrix.windows }}
+          path: pictures
+
+  release:
+    needs: try
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: Downloader
+      - name: Make a draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf 'SHA-256 of `Downloader.exe`:\n\n```\n%s\n```\n' "$(sha256sum Downloader.exe | cut -d ' ' -f 1)" > notes.md
+          gh release create "$GITHUB_REF_NAME" Downloader.exe --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "Downloader ${GITHUB_REF_NAME#v}" --notes-file notes.md

@@ -1,0 +1,11 @@
+# Made by running, testing or building
+__pycache__/
+/tools/
+/data/
+/pictures/
+/smoke/
+/Downloader.exe
+
+# Windows' own notes about a folder
+desktop.ini
+Thumbs.db

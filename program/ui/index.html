@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="__LANGUAGE__" data-theme="__THEME__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="key" content="__KEY__">
+<title>Downloader</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-paste" viewBox="0 0 20 20"><path d="M7.25 4.25H6A1.75 1.75 0 0 0 4.25 6v9.5c0 .97.78 1.75 1.75 1.75h8c.97 0 1.75-.78 1.75-1.75V6c0-.97-.78-1.75-1.75-1.75h-1.25"/><rect x="7.25" y="2.75" width="5.5" height="3" rx="1.25"/></symbol>
+  <symbol id="i-find" viewBox="0 0 20 20"><path d="M4 10h11.5M10.75 5.25 15.5 10l-4.75 4.75"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5.25 5.25 9.5 9.5m0-9.5-9.5 9.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.75 6c0-.97.78-1.75 1.75-1.75h2.7c.47 0 .91.18 1.24.51l1.05 1.05c.33.33.77.51 1.24.51h4.77c.97 0 1.75.78 1.75 1.75V14c0 .97-.78 1.75-1.75 1.75h-11A1.75 1.75 0 0 1 2.75 14z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.75 11.6A7 7 0 1 1 8.4 3.25a5.5 5.5 0 0 0 8.35 8.35z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.25v1.5m0 12.5v1.5M2.25 10h1.5m12.5 0h1.5M4.52 4.52l1.06 1.06m8.84 8.84 1.06 1.06m0-10.96-1.06 1.06m-8.84 8.84-1.06 1.06"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 20 20"><path d="M2.75 6.5h6.5m5 0h3M2.75 13.5h3m5 0h6.5"/><circle cx="11.75" cy="6.5" r="2.5"/><circle cx="8.25" cy="13.5" r="2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.75" cy="8.75" r="5.5"/><path d="m12.75 12.75 4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6.5 4.6v10.8c0 .6.66.97 1.17.65l8.6-5.4a.77.77 0 0 0 0-1.3l-8.6-5.4a.77.77 0 0 0-1.17.65z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 4.5v11m6-11v11"/></symbol>
+  <symbol id="i-again" viewBox="0 0 20 20"><path d="M16.1 11.4a6.25 6.25 0 1 1-1.3-5.4l1.45 1.6"/><path d="M16.5 3.9v3.85h-3.85"/></symbol>
+  <symbol id="i-get" viewBox="0 0 20 20"><path d="M10 3.5v9m-3.75-3.75L10 12.5l3.75-3.75M4.25 16.5h11.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.25 10.5 3.75 3.75 7.75-8.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><path d="m7.5 4.75 5.25 5.25-5.25 5.25"/></symbol>
+  <symbol id="i-pile" viewBox="0 0 20 20"><rect x="2.75" y="8.25" width="14.5" height="8.5" rx="1.5"/><path d="M4.75 5.5h10.5M6.75 2.75h6.5"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 20 20"><path stroke-width="2.4" d="M4.5 10h.01M10 10h.01M15.5 10h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="6.75" y="6.75" width="10" height="10" rx="1.75"/><path d="M13.25 4.25v-.5c0-.55-.45-1-1-1h-8c-.83 0-1.5.67-1.5 1.5v8c0 .55.45 1 1 1h.5"/></symbol>
+  <symbol id="i-lost" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6.25v4.5m0 2.9v.1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 20 20"><rect x="2.5" y="5" width="15" height="10" rx="2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 20 20"><path d="M3 8.5v3m3.5-6v9m3.5-11.5v14m3.5-10.5v7m3.5-4.5v2"/></symbol>
+  <symbol id="i-picture" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m3 13.5 4-3.75 3.5 3.25 2.25-2 4.5 3.75"/></symbol>
+  <symbol id="i-subtitles" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M5.75 12.5h4.5m2.5 0h1.5"/></symbol>
+  <symbol id="look-light" viewBox="0 0 96 54"><path fill="#e4eae7" d="M0 0h96v54H0z"/><path fill="#f8faf9" d="M68 0h28v54H68z"/><rect x="9" y="20" width="50" height="14" rx="3" fill="#fff"/><rect x="12.5" y="23.5" width="12" height="7" rx="1.5" fill="none" stroke="#7d8883"/><rect x="47" y="23" width="9" height="8" rx="2" fill="#12483a"/><path stroke="#a9b3ae" stroke-width="2" stroke-linecap="round" d="M74 10h16M74 18h16M74 26h11"/></symbol>
+  <symbol id="look-dark" viewBox="0 0 96 54"><path fill="#1d2522" d="M0 0h96v54H0z"/><path fill="#2a332f" d="M68 0h28v54H68z"/><rect x="9" y="20" width="50" height="14" rx="3" fill="#3c4742"/><rect x="12.5" y="23.5" width="12" height="7" rx="1.5" fill="none" stroke="#8d9993"/><rect x="47" y="23" width="9" height="8" rx="2" fill="#c3e8d6"/><path stroke="#6a756f" stroke-width="2" stroke-linecap="round" d="M74 10h16M74 18h16M74 26h11"/></symbol>
+  <symbol id="look-system" viewBox="0 0 96 54"><use href="#look-light"/><svg x="48" width="48" height="54" viewBox="48 0 48 54"><use href="#look-dark" width="96" height="54"/></svg></symbol>
+</svg>
+
+<!-- style.css hides this in every browser that knows what the page needs. -->
+<p class="old"><span lang="en">This browser is too old for Downloader. Update Microsoft Edge, then open Downloader again.</span>
+  <span lang="ru">Этот браузер слишком старый для Downloader. Обновите Microsoft Edge и откройте Downloader снова.</span>
+  <span lang="uz">Bu brauzer Downloader uchun juda eski. Microsoft Edge’ni yangilab, Downloaderni qayta oching.</span></p>
+
+<main id="main" class="main" data-view="start">
+  <header class="top">
+    <p class="brand"><img src="icon.svg" alt="" width="28" height="28"><span>Downloader</span></p>
+    <button id="theme" class="plain"></button>
+    <button id="open-settings" class="plain" aria-controls="settings" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span data-t="settings"></span>
+    </button>
+  </header>
+
+  <div class="stage">
+    <h1 id="ask" class="ask" data-t="ask"></h1>
+    <!-- One sheet: closed it asks for a link, open it shows what was found. -->
+    <section id="sheet" class="sheet">
+      <form id="link-box" class="link">
+        <span id="slot" class="slot" data-shape="wide" aria-hidden="true">
+          <span class="marks behind"></span><span class="marks"></span>
+          <svg class="icon play" viewBox="0 0 20 20"><use href="#i-play"/></svg>
+        </span>
+        <label class="unseen" for="link" data-t="linkLabel"></label>
+        <input id="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" autofocus data-placeholder="placeholder">
+        <button id="clear" class="tool" type="button" data-label="clearLink" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button id="go" class="go"></button>
+      </form>
+      <p id="say" class="say" role="status"></p>
+      <div id="content" class="content" hidden></div>
+    </section>
+  </div>
+
+  <footer class="base">
+    <button id="open-folder" class="plain"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span></span></button>
+    <a class="maker" href="https://downloader.zyrex.uz" target="_blank" rel="noreferrer" data-label="maker" data-tip="downloader.zyrex.uz">
+      <!-- Zyrex's X, with what this program does in its four quarters: play, save, sound -->
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2.751 2.749A0.882 0.882 0 0 1 3.999 2.749L12 10.75L20.001 2.749A0.882 0.882 0 0 1 21.249 2.749L21.251 2.751A0.882 0.882 0 0 1 21.251 3.999L13.25 12L21.251 20.001A0.882 0.882 0 0 1 21.251 21.249L21.249 21.251A0.882 0.882 0 0 1 20.001 21.251L12 13.25L3.999 21.251A0.882 0.882 0 0 1 2.751 21.251L2.749 21.249A0.882 0.882 0 0 1 2.749 20.001L10.75 12L2.749 3.999A0.882 0.882 0 0 1 2.749 2.751Z"/>
+        <path class="green" d="M1 7.39A0.99 0.99 0 0 1 2.69 6.69L7.646 11.646A0.5 0.5 0 0 1 7.646 12.354L2.69 17.31A0.99 0.99 0 0 1 1 16.61Z"/><path class="gold" d="M6.69 2.69A0.99 0.99 0 0 1 7.39 1L16.61 1A0.99 0.99 0 0 1 17.31 2.69L12.354 7.646A0.5 0.5 0 0 1 11.646 7.646Z"/><path class="green" d="M17 10.999A0.999 0.999 0 0 1 17.999 10L18.001 10A0.999 0.999 0 0 1 19 10.999L19 13.001A0.999 0.999 0 0 1 18.001 14L17.999 14A0.999 0.999 0 0 1 17 13.001ZM21 6.999A0.999 0.999 0 0 1 21.999 6L22.001 6A0.999 0.999 0 0 1 23 6.999L23 17.001A0.999 0.999 0 0 1 22.001 18L21.999 18A0.999 0.999 0 0 1 21 17.001Z"/><path class="gold" d="M7 21.499A1.499 1.499 0 0 1 8.499 20L15.501 20A1.499 1.499 0 0 1 17 21.499L17 21.501A1.499 1.499 0 0 1 15.501 23L8.499 23A1.499 1.499 0 0 1 7 21.501Z"/>
+      </svg><span data-t="maker"></span>
+    </a>
+  </footer>
+</main>
+
+<aside class="side">
+  <section id="history" class="history" aria-labelledby="history-title">
+    <header>
+      <h2 id="history-title" data-t="history"></h2>
+      <label class="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" class="field" type="search" autocomplete="off" spellcheck="false" data-placeholder="search" data-label="search">
+      </label>
+    </header>
+    <div id="filter" class="filter" role="radiogroup" data-label="show"></div>
+    <ul id="days" class="days scrolls"></ul>
+  </section>
+
+  <section id="settings" class="settings scrolls" aria-labelledby="settings-title" hidden>
+    <header><h2 id="settings-title" data-t="settings"></h2><button id="close-settings" class="edged" data-t="done"></button></header>
+    <div id="settings-list"></div>
+  </section>
+
+  <div id="toast" class="toast" hidden><span></span><button data-t="undo" aria-keyshortcuts="Control+Z"></button></div>
+
+  <!-- At the foot of this side, so that the history never moves when a download starts or ends. -->
+  <section id="running" class="running" aria-labelledby="running-title" hidden>
+    <header>
+      <h2 id="running-title"></h2>
+      <button id="pause-all" class="tool"></button>
+      <button id="cancel-all" class="tool" data-label="cancelAll"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <ul id="jobs" class="scrolls"></ul>
+  </section>
+</aside>
+
+<dialog id="closing" aria-labelledby="closing-title">
+  <h2 id="closing-title"></h2>
+  <p data-t="closingNote"></p>
+  <div>
+    <button class="go" value="background" data-t="background"></button>
+    <button class="edged" value="now" data-t="pauseClose"></button>
+    <button class="plain" value="stay" data-t="stay"></button>
+  </div>
+</dialog>
+
+<div id="menu" class="menu" popover role="menu"></div>
+<div id="tip" class="tip" aria-hidden="true" hidden></div>
+<p id="news" class="unseen" role="status"></p>
+
+</body>
+</html>
